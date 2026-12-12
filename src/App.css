@@ -103,3 +103,52 @@ main {
 .messages {
   padding: 0 24px 48px;
 }
+
+.contact {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.contact h1 {
+  margin-top: 0;
+}
+
+.contact form,
+.contact label {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact form {
+  gap: 16px;
+}
+
+.contact label {
+  gap: 4px;
+}
+
+.contact input,
+.contact textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.contact button {
+  align-self: flex-start;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact .hp {
+  position: absolute;
+  left: -9999px;
+}
