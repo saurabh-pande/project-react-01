@@ -1,42 +1,38 @@
+import { useSyncExternalStore } from 'react'
+import Home from './pages/Home'
+import About from './pages/About'
 import './App.css'
-
-const features = [
-  { title: 'About', text: 'A short line about who you are and what you do.' },
-  { title: 'Services', text: 'A short line about what you offer.' },
-  { title: 'Contact', text: 'A short line on how people can reach you.' },
-]
 
 const year = new Date().getFullYear()
 
+// Hash-based routing (#/about) works on any static host without extra setup.
+function subscribe(callback) {
+  window.addEventListener('hashchange', callback)
+  return () => window.removeEventListener('hashchange', callback)
+}
+
+function getHash() {
+  return window.location.hash
+}
+
 function App() {
+  const isAbout = useSyncExternalStore(subscribe, getHash) === '#/about'
+
   return (
     <>
       <header className="header">
         <span className="brand">My Website</span>
         <nav>
-          <a href="#home">Home</a>
-          <a href="#features">About</a>
+          <a href="#/" aria-current={isAbout ? undefined : 'page'}>
+            Home
+          </a>
+          <a href="#/about" aria-current={isAbout ? 'page' : undefined}>
+            About
+          </a>
         </nav>
       </header>
 
-      <main>
-        <section id="home" className="hero">
-          <h1>Welcome to my home page</h1>
-          <p>This is a simple sample page built with React.</p>
-          <a className="button" href="#features">
-            Learn more
-          </a>
-        </section>
-
-        <section id="features" className="features">
-          {features.map((feature) => (
-            <article className="card" key={feature.title}>
-              <h2>{feature.title}</h2>
-              <p>{feature.text}</p>
-            </article>
-          ))}
-        </section>
-      </main>
+      <main>{isAbout ? <About /> : <Home />}</main>
 
       <footer className="footer">© {year} My Website</footer>
     </>
